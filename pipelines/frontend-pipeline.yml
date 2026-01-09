@@ -1,0 +1,22 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: ArchiveFiles@2
+    inputs:
+      rootFolderOrFile: frontend
+      includeRootFolder: false
+      archiveType: zip
+      archiveFile: $(Build.ArtifactStagingDirectory)/frontend.zip
+      replaceExistingArchive: true
+
+  - task: AzureWebApp@1
+    inputs:
+      azureSubscription: azure-connection
+      appName: anand-frontend-dev
+      package: $(Build.ArtifactStagingDirectory)/frontend.zip

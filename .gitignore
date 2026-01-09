@@ -1,0 +1,9 @@
+# Terraform
+Infra/.terraform/
+Infra/terraform.tfstate
+Infra/terraform.tfstate.backup
+Infra/.terraform.lock.hcl
+
+# OS / editor junk
+.DS_Store
+.vscode/
